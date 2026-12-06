@@ -5,10 +5,43 @@ As funções de rede devem ser executadas em uma tarefa, fora da thread da inter
 import re
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
-from urllib.request import urlopen, Request
+from http.client import HTTPSConnection
+from contextlib import contextmanager
 
 BASE_MALHAS = ('https://geoftp.ibge.gov.br/organizacao_do_territorio/'
                'malhas_territoriais/')
+
+
+@contextmanager
+def abrir_https_ibge(url, timeout=30):
+    """Abre somente HTTPS no GeoFTP, inclusive em redirecionamentos."""
+    for _ in range(6):
+        partes = urlsplit(url)
+        if (partes.scheme != 'https' or partes.hostname != 'geoftp.ibge.gov.br'
+                or partes.username is not None or partes.password is not None
+                or partes.port not in (None, 443)):
+            raise ValueError('Endereço fora do servidor oficial GeoFTP.')
+        caminho = partes.path or '/'
+        if partes.query:
+            caminho += '?' + partes.query
+        conexao = HTTPSConnection('geoftp.ibge.gov.br', timeout=timeout)
+        try:
+            conexao.request('GET', caminho, headers={'User-Agent': 'IBGE Downloader QGIS'})
+            resposta = conexao.getresponse()
+            if resposta.status in (301, 302, 303, 307, 308):
+                destino = resposta.getheader('Location')
+                if not destino:
+                    raise RuntimeError('Redirecionamento sem destino.')
+                url = urljoin(url, destino)
+                continue
+            if resposta.status != 200:
+                raise RuntimeError(f'Erro HTTP {resposta.status} no servidor IBGE.')
+            with resposta:
+                yield resposta
+            return
+        finally:
+            conexao.close()
+    raise RuntimeError('Limite de redirecionamentos excedido.')
 
 
 class _Links(HTMLParser):
@@ -29,10 +62,7 @@ def listar_diretorio(url):
     base = urlsplit(url)
     if base.scheme != 'https' or base.hostname != 'geoftp.ibge.gov.br':
         raise ValueError('Endereço fora do servidor oficial GeoFTP.')
-    with urlopen(Request(url, headers={'User-Agent': 'IBGE-Downloader/0.1'}),
-                 timeout=30) as resposta:
-        if urlsplit(resposta.geturl()).hostname != base.hostname:
-            raise RuntimeError('Redirecionamento para servidor inesperado.')
+    with abrir_https_ibge(url, timeout=30) as resposta:
         html = resposta.read().decode('utf-8', errors='replace')
     parser = _Links()
     parser.feed(html)

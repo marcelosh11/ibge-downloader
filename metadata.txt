@@ -8,7 +8,7 @@
 
 name=IBGE Downloader
 qgisMinimumVersion=3.40
-version=1.0.0
+version=1.0.1
 
 author=Marcelo dos Santos Hceh
 email=marceloheck12@gmail.com
@@ -20,12 +20,13 @@ about=IBGE Downloader is an independent QGIS plugin designed to simplify access 
 
 about[pt_BR]=O IBGE Downloader é um complemento independente para o QGIS desenvolvido para facilitar o acesso aos dados geográficos oficiais disponibilizados pelo Instituto Brasileiro de Geografia e Estatística (IBGE). Permite acessar limites nacionais, estados, municípios, grandes regiões, regiões geográficas imediatas e intermediárias, setores censitários, distritos, subdistritos e bairros, conforme a disponibilidade dos dados. O usuário pode selecionar anos de referência, estados e municípios, baixar dados oficiais, extrair arquivos automaticamente, realizar filtros e recortes geográficos e adicionar as camadas resultantes diretamente ao QGIS. Este complemento não possui vínculo institucional oficial com o IBGE.
 
-# Repository URLs - temporary until GitHub publication
+# Repository URLs
 tracker=https://github.com/marcelosh11/ibge-downloader/issues
 repository=https://github.com/marcelosh11/ibge-downloader
 homepage=https://github.com/marcelosh11/ibge-downloader
 
-changelog=Version 1.0.0 - Initial distribution release.
+changelog=Version 1.0.1 - HTTPS security and Qt compatibility fixes.
+    Version 1.0.0 - Initial distribution release.
     - Download of official IBGE geographic datasets.
     - Reference year selection.
     - State and municipality selection.

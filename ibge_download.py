@@ -5,7 +5,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
-from urllib.request import Request, urlopen
+from .ibge_arquivos import abrir_https_ibge
 from qgis.core import QgsTask, QgsApplication
 from qgis.PyQt.QtCore import pyqtSignal
 
@@ -16,7 +16,7 @@ class IBGEDownload(QgsTask):
     cancelado = pyqtSignal()
 
     def __init__(self, url, pasta):
-        super().__init__('Download IBGE', QgsTask.CanCancel)
+        super().__init__('Download IBGE', QgsTask.Flag.CanCancel)
         self.url = url
         self.pasta = Path(pasta)
         self.arquivo = None
@@ -55,11 +55,7 @@ class IBGEDownload(QgsTask):
                 return not self.isCanceled()
             if self.isCanceled():
                 return False
-            pedido = Request(self.url, headers={'User-Agent': 'IBGE Downloader QGIS'})
-            with urlopen(pedido, timeout=60) as resposta:
-                final = urlsplit(resposta.geturl())
-                if final.scheme != 'https' or final.hostname != 'geoftp.ibge.gov.br':
-                    raise ValueError('Redirecionamento para servidor não autorizado.')
+            with abrir_https_ibge(self.url, timeout=60) as resposta:
                 total = int(resposta.headers.get('Content-Length') or 0)
                 recebido = 0
                 with tempfile.NamedTemporaryFile(dir=self.pasta, suffix='.part', delete=False) as saida:
