@@ -1,0 +1,48 @@
+
+# IBGE Downloader
+# Plugin metadata for QGIS
+# Copyright (C) 2026 Marcelo dos Santos Hceh
+# License: GNU GPL v2 or later
+
+[general]
+
+name=IBGE Downloader
+qgisMinimumVersion=3.40
+version=1.0.0
+
+author=Marcelo dos Santos Hceh
+email=marceloheck12@gmail.com
+
+description=Download official Brazilian geographic data from IBGE directly into QGIS.
+description[pt_BR]=Download de dados geográficos oficiais do IBGE diretamente pelo QGIS.
+
+about=IBGE Downloader is an independent QGIS plugin designed to simplify access to official geographic data provided by the Brazilian Institute of Geography and Statistics (IBGE). It supports national boundaries, states, municipalities, major regions, immediate and intermediate geographic regions, census tracts, districts, subdistricts and neighborhoods, according to data availability. Users can select reference years, states and municipalities, download official datasets, automatically extract files, perform geographic filtering and clipping, and load the resulting layers directly into QGIS. This plugin is not officially affiliated with IBGE.
+
+about[pt_BR]=O IBGE Downloader é um complemento independente para o QGIS desenvolvido para facilitar o acesso aos dados geográficos oficiais disponibilizados pelo Instituto Brasileiro de Geografia e Estatística (IBGE). Permite acessar limites nacionais, estados, municípios, grandes regiões, regiões geográficas imediatas e intermediárias, setores censitários, distritos, subdistritos e bairros, conforme a disponibilidade dos dados. O usuário pode selecionar anos de referência, estados e municípios, baixar dados oficiais, extrair arquivos automaticamente, realizar filtros e recortes geográficos e adicionar as camadas resultantes diretamente ao QGIS. Este complemento não possui vínculo institucional oficial com o IBGE.
+
+# Repository URLs - temporary until GitHub publication
+tracker=https://github.com/marcelosh11/ibge-downloader/issues
+repository=https://github.com/marcelosh11/ibge-downloader
+homepage=https://github.com/marcelosh11/ibge-downloader
+
+changelog=Version 1.0.0 - Initial distribution release.
+    - Download of official IBGE geographic datasets.
+    - Reference year selection.
+    - State and municipality selection.
+    - National and regional territorial boundaries.
+    - Census tracts, districts, subdistricts and neighborhoods.
+    - Automatic ZIP file extraction.
+    - Geographic filtering and clipping.
+    - Automatic loading of layers into QGIS.
+    - Download progress and error notifications.
+    - Shapefile and GeoPackage support.
+
+tags=ibge, brazil, brasil, download, shapefile, geopackage, vector, census, boundaries, geoprocessing, geoprocessamento
+
+category=Vector
+icon=icon.png
+
+hasProcessingProvider=False
+experimental=True
+deprecated=False
+server=False
